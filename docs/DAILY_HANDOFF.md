@@ -11,6 +11,28 @@ Cloud operation logs currently live on the production server under:
 - `C:\PandaDashboard\panda-cloud-ops-2026-06-19.md`
 - `C:\PandaDashboard\_cloud-change-log-20260705.md`
 
+## 2026-11-30 - Codex - Prepared TGB Hunan raw-evidence refresh
+
+Changed:
+- Added the date-bound, backup-first protected production request for the 2026-11-30 official `@TGB湖南人` raw-evidence refresh.
+- The request is evidence-only: it never invokes OCR or other automated vision, writes formal rows, rebuilds the combined reason database, or restarts a service.
+
+Files:
+- `ops/production/requests/2026-11-30-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- Confirmed Beijing time was 2026-11-30 17:58 (Monday) when preparing the request.
+- Public health returned `ok:true`; the pre-refresh source view had 221 Xuangubao rows and a Fupanla availability error, so it is not a valid final source-health result.
+- Statically verified that the request is date-bound, backs up existing raw evidence, requires a matching official `tgb.cn/a/` article title and at least one downloaded image, and emits only safe metadata.
+
+Deployment:
+- Not deployed to cloud production; the request requires review, merge to `main`, and production-environment approval.
+- No formal TGB rows were written, no combined main-reason rebuild ran, and no service restarted.
+
+Notes for next agent:
+- After the protected raw-evidence run, inspect only the matching white-table `@TGB湖南人` image manually. Do not write a formal source unless two manual transcription passes and the terminal-pool reconciliation gates pass.
+
 ## Required Entry Format
 
 Append a new entry after every meaningful task.
