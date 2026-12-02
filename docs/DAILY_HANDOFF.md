@@ -44,6 +44,28 @@ Notes for next agent:
 - If production-only data or config is needed, say what is needed without including the secret value.
 - If a task changes cloud runtime state, also update the cloud operation log.
 
+## 2026-12-02 - Codex - Prepared TGB Hunan raw-evidence refresh
+
+Changed:
+- Added the date-bound, backup-first protected production request for the 2026-12-02 official `@TGB湖南人` raw-evidence refresh.
+- The request is evidence-only: it does not invoke automated image recognition, write formal rows, rebuild the combined reason database, or restart a service.
+
+Files:
+- `ops/production/requests/2026-12-02-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- Confirmed 2026-12-02 is a Beijing trading-day Wednesday and the public latest-trading-day endpoint reports the same day.
+- Public source-view currently has 83 combined/selected-stock rows, 0 TGB rows, and a Fupanla source error; therefore this request intentionally does not attempt formal ingestion or rebuild.
+- Statically verified the request is date-bound, backs up existing raw evidence, requires a matching official `tgb.cn/a/` article title and at least one downloaded image, and emits only safe metadata.
+
+Deployment:
+- Not deployed to cloud production; this request requires review, merge to `main`, and production-environment approval.
+- No service restart.
+
+Notes for next agent:
+- After the protected raw-evidence run, inspect only the matching white-table `@TGB湖南人` image manually. Do not write a formal source unless the full transcription and terminal-pool reconciliation gates pass.
+
 ## 2026-07-06 - Codex - Added shared GitHub handoff workflow
 
 Changed:
