@@ -17053,3 +17053,25 @@ Deployment:
 Notes for next agent:
 - 只读检查必须确认正式文件不存在、80条候选与过滤终盘池完全一致后，才可进行第二遍原图逐字段
   复核和受保护写入；任一 missing/extra/重复/弱字段或未记录名称差异都必须阻断。
+
+## 2026-12-11 - Codex - Prepared TGB Hunan raw-evidence refresh
+
+Changed:
+- Added a date-bound, backup-first protected production request to refresh only the official `@TGB湖南人` raw article and image evidence for the Beijing trading day.
+- The request cannot invoke OCR/Qwen/vision, generate formal rows, rebuild combined reasons, or restart a service.
+
+Files:
+- `ops/production/requests/2026-12-11-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- Confirmed 2026-12-11 is a Beijing Friday trading day.
+- Statically reviewed that the request is fixed to 2026-12-11, backs up existing raw evidence, requires an official `https://www.tgb.cn/a/` article whose title begins `12.11` and contains `湖南人涨停复盘`, and requires at least one saved image.
+- Public `/health` returned `ok:true`; the public same-day `source-view` request timed out, so no source count is asserted.
+
+Deployment:
+- Not deployed to cloud production; requires independent review, merge to `main`, and owner approval of the protected production environment.
+- No service restart and no formal TGB rows written; combined main-reason database was not rebuilt.
+
+Notes for next agent:
+- After a successful raw-evidence run, manually inspect only a title/date/watermark-matching official white-table image. Do not transcribe or write a formal source unless the complete two-pass manual transcription and terminal-pool reconciliation gates pass.
