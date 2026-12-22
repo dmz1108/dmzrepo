@@ -17053,3 +17053,28 @@ Deployment:
 Notes for next agent:
 - 只读检查必须确认正式文件不存在、80条候选与过滤终盘池完全一致后，才可进行第二遍原图逐字段
   复核和受保护写入；任一 missing/extra/重复/弱字段或未记录名称差异都必须阻断。
+
+## 2026-12-22 - Codex - TGB 湖南人原始证据刷新请求
+
+Changed:
+- 确认北京时间 2026-12-22 为星期二交易日；新增日期绑定、备份优先的受保护生产请求，只强制刷新
+  `@TGB湖南人` 官方文章和原始图片证据。
+- 请求严格校验 manifest 日期、官方 `tgb.cn/a/` 链接、标题以 `12.22` 开头且包含 `湖南人涨停复盘`，
+  并要求至少一张图片下载成功。
+
+Files:
+- `ops/production/requests/2026-12-22-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- 公开 `latest-trading-day` 返回 2026-12-22；`/health` 返回 `ok:true`。
+- 公开 2026-12-22 source-view 当前综合归纳32行、淘股吧0行；复盘啦和选股宝仍报告来源错误。
+- 请求只运行 `--tgb-hunan-raw-evidence --day=2026-12-22 --days=1 --force`；不会运行 OCR/Qwen/自动视觉、
+  不会生成正式行、重折综合主因或重启服务。
+
+Deployment:
+- GitHub only；请求尚未合并或执行生产刷新，正式 TGB 仍为0行，综合主因未重折，服务未重启。
+
+Notes for next agent:
+- 脚本必须经独立审查、合并到 `main` 并获 `production` 环境批准后执行。只有标题、日期、白底表格和
+  `@TGB湖南人` 水印均匹配的官方原图可继续人工双遍转录；否则明确阻断，不得写正式库。
