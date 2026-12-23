@@ -1,5 +1,28 @@
 # Daily Handoff Log
 
+## 2026-12-23 - Codex - Prepared TGB Hunan raw-evidence refresh
+
+Changed:
+- Confirmed 2026-12-23 is the current Beijing trading day and prepared a date-bound, backup-first protected production request for the official `@TGB湖南人` raw evidence.
+- The request is evidence-only: it does not invoke automated image recognition, write formal rows, rebuild the combined reason database, or restart a service.
+
+Files:
+- `ops/production/requests/2026-12-23-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- Public `/health` returned `ok:true`; `/api/latest-trading-day` returned `2026-12-23`.
+- Public source-view reported comprehensive 32 and TGB 0; Fupanla and Xuangubao remained unavailable.
+- Statically verified the request is date-bound, backs up existing raw evidence, requires a matching official `tgb.cn/a/` article title and at least one downloaded image, and emits only safe metadata.
+
+Deployment:
+- Not deployed to cloud production; this request requires independent review, merge to `main`, and production-environment owner approval.
+- No formal TGB rows were written, the combined main-reason database was not rebuilt, and no service was restarted.
+
+Notes for next agent:
+- After the protected raw-evidence run, inspect only the title/date/watermark-matching official white-table `@TGB湖南人` image manually.
+- Do not write a formal source unless two-pass manual transcription and terminal-pool reconciliation both pass; unreadable evidence is a blocking result.
+
 This file is the GitHub-side handoff log for Codex, Claude, and any future AI collaborator.
 
 Use this file for code collaboration context: what changed, why it changed, which files were touched, what was validated, and what the next agent needs to know.
