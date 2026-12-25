@@ -17053,3 +17053,22 @@ Deployment:
 Notes for next agent:
 - 只读检查必须确认正式文件不存在、80条候选与过滤终盘池完全一致后，才可进行第二遍原图逐字段
   复核和受保护写入；任一 missing/extra/重复/弱字段或未记录名称差异都必须阻断。
+
+## 2026-12-25 - Codex - TGB raw evidence awaiting review
+
+Changed:
+- 提交单日强刷请求，先备份已有原始证据，检查 CLI 模式、目标日、清单时效、官方链接、标题及非空图片下载。执行成功后追加两份云端日志。
+
+Files:
+- `ops/production/requests/2026-12-25-tgb-hunan-raw-evidence.ps1`
+- `docs/DAILY_HANDOFF.md`
+
+Validated:
+- Beijing latest-trading-day 2026-12-25. Public /health OK. source-view final 24, TGB 0, errors on Fupanla and Xuangubao.
+- 对照服务端 CLI 和清单静态核查，人工来源保护与数据源健康相关的 3 个测试文件通过。本地缺少 PowerShell，脚本尚未执行。
+
+Deployment:
+- Pending protected refresh. Article URL and image filename unverified. Zero new rows. Transcription, second review and reconciliation pending. No formal write, combined rebuild, cloud log change, deployment or restart.
+
+Notes for next agent:
+- Independent review and merge to main required before production-ops.yml dispatch with the merged SHA-256 and owner approval. Check date, title and watermark on the official white table, transcribe and verify manually, then reconcile the filtered terminal pool before backup and write.
